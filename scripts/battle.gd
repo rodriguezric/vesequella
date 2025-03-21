@@ -17,7 +17,7 @@ func run(enemy_id: CTX.Enemy):
     IO.hero_stats_container.visible = true
 
     var choice_idx
-    var player_skills = [SKILL.attack, SKILL.inventory, SKILL.defend, SKILL.escape]
+    var player_skills = [SKILL.attack, null, SKILL.defend, SKILL.escape]
     var player_skill
     var enemy_skill
     var item
@@ -30,17 +30,16 @@ func run(enemy_id: CTX.Enemy):
         await IO.append_text("What will you do?", false)
         choice_idx = await IO.menu(["ATTACK", "ITEM", "DEFEND", "RUN"])
 
+        player_skill = player_skills[choice_idx]
+
         # handle item selection
         if choice_idx == 1:
             var item_idx = -1
             while item_idx == -1:
                 item_idx = await IO.show_inventory()
             item = CTX.inventory[item_idx]
+            player_skill = CTX.item_skill_map[item["id"]]
 
-        if item:
-            print(item)
-
-        player_skill = player_skills[choice_idx]
         enemy_skill = enemy.skills.pick_random()
 
         var actors = [

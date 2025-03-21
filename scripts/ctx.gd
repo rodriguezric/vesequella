@@ -259,4 +259,7 @@ var professor_letter = {
 var item_skill_map = {
     ItemEnum.POTION: SKILL.potion,
     ItemEnum.PROFESSOR_LETTER: use_professor_letter,
+    ItemEnum.FOG_SCROLL: SKILL.fog,
+    ItemEnum.HEAL_SCROLL: SKILL.heal,
+    ItemEnum.BOLT_SCROLL: SKILL.bolt,
 }

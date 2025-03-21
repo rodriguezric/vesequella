@@ -135,6 +135,46 @@ func bolt(source, target):
         SFX.play_track(SFX.MISS)
         await IO.append_text("but doesn't have enough energy")
 
+func fog(source, target):
+    await IO.scroll_text("%s tries to cast a spell" % [source.name])
+    var cost = 5
+
+    if source.sp >= cost:
+        VFX.flash_window(Color.GRAY)
+        SFX.play_track(SFX.PICKUP)
+        await IO.append_text("and casts the Fog spell")
+        source.sp -= cost
+        target.agi = 1
+
+        SFX.play_track(SFX.HIT)
+        if target == CTX.player:
+            VFX.shake_hero_stats()
+        else:
+            VFX.shake_window_message()
+
+        await IO.append_text("%s is slowed" % [target.name])
+        print(target)
+    else:
+        SFX.play_track(SFX.MISS)
+        await IO.append_text("but didn't have enough energy")
+
+func heal(source, target):
+    await IO.scroll_text("%s tries to cast a spell" % [source.name])
+    var cost = 2
+
+    if source.sp >= cost:
+        VFX.flash_window(Color.YELLOW)
+        SFX.play_track(SFX.PICKUP)
+        await IO.append_text("and casts the Heal spell")
+        source.sp -= cost
+        var hp = rng.randi_range(2, 5)
+        await IO.append_text("and recovers %d HP!" % [hp])
+        source.hp += hp
+        IO.hero_stats_changed.emit()
+    else:
+        SFX.play_track(SFX.MISS)
+        await IO.append_text("but didn't have enough energy")
+
 func potion(source, _target):
     await IO.scroll_text("%s drinks a potion..." % [source.name])
     var hp = rng.randi_range(2, 5)
