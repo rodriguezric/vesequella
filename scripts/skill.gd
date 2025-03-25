@@ -189,6 +189,10 @@ func fizzle(source, _target):
     SFX.play_track(SFX.MISS)
     await IO.append_text("but fails to remember how.")
 
+func item_fizzle(source, _target):
+    SFX.play_track(SFX.MISS)
+    await IO.scroll_text("%s fumbles with inventory..." % [source.name])
+
 func inventory(source, _target):
     var idx = await IO.show_inventory()
     await IO.scroll_text("%s used %s" % [source.name, CTX.inventory[idx]])
