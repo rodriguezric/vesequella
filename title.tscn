@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3 uid="uid://dn8uuaaf8qi0i"]
+[gd_scene load_steps=3 format=3 uid="uid://dn8uuaaf8qi0i"]
 
 [ext_resource type="Script" uid="uid://dty7r6f241cco" path="res://scripts/title_scene.gd" id="1_rvsda"]
+[ext_resource type="Texture2D" path="res://images/VesequellaTitleSnes.png" id="2_title"]
 
 [node name="TitleScene" type="Control"]
 layout_mode = 3
@@ -10,6 +11,18 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_rvsda")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_title")
+expand_mode = 1
+stretch_mode = 6
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="."]
 layout_mode = 1
@@ -24,6 +37,7 @@ layout_mode = 2
 size_flags_vertical = 3
 
 [node name="Label" type="Label" parent="VBoxContainer2/MarginContainer"]
+visible = false
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "VESEQUELLA"
@@ -39,16 +53,25 @@ size_flags_horizontal = 4
 size_flags_vertical = 2
 
 [node name="StartButton" type="Button" parent="VBoxContainer2/MarginContainer2/VBoxContainer"]
+custom_minimum_size = Vector2(220, 46)
 layout_mode = 2
-text = "START"
+mouse_default_cursor_shape = 2
+text = ""
+flat = true
 
 [node name="OptionsButton" type="Button" parent="VBoxContainer2/MarginContainer2/VBoxContainer"]
+custom_minimum_size = Vector2(220, 46)
 layout_mode = 2
-text = "OPTIONS"
+mouse_default_cursor_shape = 2
+text = ""
+flat = true
 
 [node name="QuitButton" type="Button" parent="VBoxContainer2/MarginContainer2/VBoxContainer"]
+custom_minimum_size = Vector2(220, 46)
 layout_mode = 2
-text = "QUIT"
+mouse_default_cursor_shape = 2
+text = ""
+flat = true
 
 [node name="ColorRect" type="ColorRect" parent="."]
 z_index = -1
