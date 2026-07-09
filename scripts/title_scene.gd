@@ -1,8 +1,8 @@
 extends Control
 
-@onready var start_button: Button = $TextureRect/MarginContainer/VBoxContainer/StartButton
-@onready var options_button: Button = $TextureRect/MarginContainer/VBoxContainer/OptionsButton
-@onready var quit_button: Button = $TextureRect/MarginContainer/VBoxContainer/QuitButton
+@onready var start_button: Button = $VBoxContainer2/MarginContainer2/VBoxContainer/StartButton
+@onready var options_button: Button = $VBoxContainer2/MarginContainer2/VBoxContainer/OptionsButton
+@onready var quit_button: Button = $VBoxContainer2/MarginContainer2/VBoxContainer/QuitButton
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

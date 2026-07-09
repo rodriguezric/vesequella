@@ -9,7 +9,7 @@ enum NavEnum { NORTH, SOUTH, EAST, WEST, ENTER }
 @onready var south: Button = $CenterContainer/NavMenu/South
 
 @onready var ap: AnimationPlayer = $ap
-@onready var label: Label = $WindowMessage/MarginContainer/Label
+@onready var label: RichTextLabel = $WindowMessage/MarginContainer/Label
 @onready var timer: Timer = $WindowMessage/Timer
 @onready var v_menu: VBoxContainer = $VMenu
 @onready var grid_menu: GridContainer = $MarginContainer/MarginContainer/GridMenu
@@ -69,7 +69,6 @@ func append_text(_text: String, close_flg := true):
 func show_text_impl(_text: String):
     text = _text
     label.text = _text
-    label.lines_skipped = 0
     label.visible_characters = label.get_total_character_count()
     visible = true
     window_message.visible = true
@@ -80,7 +79,6 @@ func show_text_impl(_text: String):
 func scroll_text_impl(_text: String):
     text = _text
     label.text = _text
-    label.lines_skipped = 0
     label.visible_characters = 0
     visible = true
     window_message.visible = true
@@ -216,8 +214,6 @@ func advance_text():
 func _on_timer_timeout() -> void:
     if visible and not finished:
         label.visible_characters += 1
-        if label.get_line_count() > MAX_LINES:
-            label.lines_skipped = label.get_line_count() - MAX_LINES
         if label.visible_characters >= label.get_total_character_count():
             finished = true
             finished_displaying_text.emit()

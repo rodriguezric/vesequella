@@ -21,13 +21,11 @@ func append(_text: String):
     button.text = _text
     button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     button.pressed.connect(_button_pressed.bind(idx))
-    print(button)
 
     add_child(button)
     buttons.append(button)
 
     if idx == 0:
-        print("grabbing focus")
         button.grab_focus()
 
     idx += 1

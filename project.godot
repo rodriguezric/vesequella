@@ -13,7 +13,6 @@ config_version=5
 config/name="Vesequella"
 run/main_scene="res://title.tscn"
 config/features=PackedStringArray("4.4", "GL Compatibility")
-boot_splash/image="res://images/VesequellaCover.png"
 config/icon="res://icon.svg"
 
 [autoload]
@@ -32,8 +31,8 @@ GAME="*res://game.gd"
 
 [display]
 
-window/size/viewport_width=720
-window/size/viewport_height=720
+window/size/viewport_width=512
+window/size/viewport_height=512
 window/stretch/mode="viewport"
 window/stretch/aspect="expand"
 
