@@ -38,7 +38,7 @@ func run(enemy_id: CTX.Enemy):
             while item_idx == -1:
                 item_idx = await IO.show_inventory()
             item = CTX.inventory[item_idx]
-            player_skill = CTX.item_skill_map.get(item["id"], SKILL.item_fizzle)
+            player_skill = CTX.item_combat_skill_map.get(item["id"], SKILL.item_fizzle)
 
         enemy_skill = enemy.skills.pick_random()
 
