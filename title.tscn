@@ -1,7 +1,43 @@
-[gd_scene load_steps=3 format=3 uid="uid://dn8uuaaf8qi0i"]
+[gd_scene load_steps=7 format=3 uid="uid://dn8uuaaf8qi0i"]
 
 [ext_resource type="Script" uid="uid://dty7r6f241cco" path="res://scripts/title_scene.gd" id="1_rvsda"]
-[ext_resource type="Texture2D" path="res://images/VesequellaTitleSnes.png" id="2_title"]
+[ext_resource type="Texture2D" path="res://images/VesequellaTitleSnesClean.png" id="2_title"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button"]
+bg_color = Color(0.0105209, 0.0136311, 0.0362196, 0.74)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.937255, 0.752941, 0.235294, 0.85)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_hover"]
+bg_color = Color(0.0470588, 0.0862745, 0.156863, 0.86)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.862745, 0.376471, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_pressed"]
+bg_color = Color(0.85098, 0.572549, 0.141176, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.92549, 0.603922, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
 
 [node name="TitleScene" type="Control"]
 layout_mode = 3
@@ -49,28 +85,56 @@ size_flags_vertical = 3
 
 [node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer2/MarginContainer2"]
 layout_mode = 2
+theme_override_constants/separation = 10
 size_flags_horizontal = 4
 size_flags_vertical = 2
 
 [node name="StartButton" type="Button" parent="VBoxContainer2/MarginContainer2/VBoxContainer"]
-custom_minimum_size = Vector2(220, 46)
+custom_minimum_size = Vector2(260, 48)
 layout_mode = 2
 mouse_default_cursor_shape = 2
-text = ""
+theme_override_colors/font_color = Color(1, 0.941176, 0.627451, 1)
+theme_override_colors/font_focus_color = Color(1, 0.972549, 0.760784, 1)
+theme_override_colors/font_hover_color = Color(1, 0.972549, 0.760784, 1)
+theme_override_colors/font_pressed_color = Color(0.0901961, 0.0509804, 0.0196078, 1)
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+theme_override_styles/hover = SubResource("StyleBoxFlat_button_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_button_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_button_hover")
+text = "START"
 flat = true
 
 [node name="OptionsButton" type="Button" parent="VBoxContainer2/MarginContainer2/VBoxContainer"]
-custom_minimum_size = Vector2(220, 46)
+custom_minimum_size = Vector2(260, 48)
 layout_mode = 2
 mouse_default_cursor_shape = 2
-text = ""
+theme_override_colors/font_color = Color(1, 0.941176, 0.627451, 1)
+theme_override_colors/font_focus_color = Color(1, 0.972549, 0.760784, 1)
+theme_override_colors/font_hover_color = Color(1, 0.972549, 0.760784, 1)
+theme_override_colors/font_pressed_color = Color(0.0901961, 0.0509804, 0.0196078, 1)
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+theme_override_styles/hover = SubResource("StyleBoxFlat_button_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_button_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_button_hover")
+text = "OPTIONS"
 flat = true
 
 [node name="QuitButton" type="Button" parent="VBoxContainer2/MarginContainer2/VBoxContainer"]
-custom_minimum_size = Vector2(220, 46)
+custom_minimum_size = Vector2(260, 48)
 layout_mode = 2
 mouse_default_cursor_shape = 2
-text = ""
+theme_override_colors/font_color = Color(1, 0.941176, 0.627451, 1)
+theme_override_colors/font_focus_color = Color(1, 0.972549, 0.760784, 1)
+theme_override_colors/font_hover_color = Color(1, 0.972549, 0.760784, 1)
+theme_override_colors/font_pressed_color = Color(0.0901961, 0.0509804, 0.0196078, 1)
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+theme_override_styles/hover = SubResource("StyleBoxFlat_button_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_button_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_button_hover")
+text = "QUIT"
 flat = true
 
 [node name="ColorRect" type="ColorRect" parent="."]
